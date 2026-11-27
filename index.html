@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eaf5ff">
+    <meta name="description" content="Snow Manのメンバーや楽曲の言葉で楽しむ、60秒タイピングゲーム。">
+    <title>Snow Typing — Snow Man タイピング</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="snowfall" aria-hidden="true"></div>
+    <main class="game-shell">
+      <header class="masthead">
+        <p class="eyebrow">A LITTLE WINTER CHALLENGE</p>
+        <h1>SNOW <span>TYPING</span></h1>
+        <p class="subtitle">Snow Manのことばで、60秒タイピング！</p>
+      </header>
+
+      <section class="game-card" aria-label="タイピングゲーム">
+        <div class="stats" aria-live="polite">
+          <div class="stat">
+            <span class="stat-label">TIME</span>
+            <strong id="time">60</strong><span class="stat-unit">秒</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">SCORE</span>
+            <strong id="score">0</strong><span class="stat-unit">語</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">BONUS</span>
+            <strong id="bonus">0</strong><span class="stat-unit">秒</span>
+          </div>
+        </div>
+
+        <div class="word-panel" id="word-panel">
+          <p class="word-label" id="word-label">つぎのことば</p>
+          <p class="word" id="word" lang="ja">Snow Man</p>
+          <p class="romaji" id="romaji">snowman</p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress"></div>
+          </div>
+        </div>
+
+        <label class="sr-only" for="typing-input">ローマ字を入力</label>
+        <input
+          id="typing-input"
+          class="typing-input"
+          type="text"
+          inputmode="latin"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="ここにローマ字を入力"
+          disabled
+        >
+        <p class="feedback" id="feedback" aria-live="polite">スタートを押してチャレンジ！</p>
+        <button class="start-button" id="start-button" type="button">ゲームスタート</button>
+        <p class="hint">3語正解するごとに、残り時間が1秒プラス！</p>
+      </section>
+
+      <footer>Words about Snow Man · 40 words · Made for winter days</footer>
+    </main>
+    <div class="falling-layer" id="falling-layer" aria-hidden="true"></div>
+  </body>
+</html>
